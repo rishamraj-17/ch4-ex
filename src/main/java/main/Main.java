@@ -3,8 +3,6 @@ package main;
 import config.ProjectConfig;
 import models.Comment;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
-import proxies.GmailCommentNotificationProxies;
-import repositories.PostgresSQLCommentRepository;
 import services.CommentServices;
 
 public class Main {
@@ -12,7 +10,7 @@ public class Main {
         AnnotationConfigApplicationContext context =
                 new AnnotationConfigApplicationContext(ProjectConfig.class);
 
-//        PostgresSQLCommentRepository postgresSQLCommentRepository = new PostgresSQLCommentRepository();
+//        PostgreSQLCommentRepository postgresSQLCommentRepository = new PostgreSQLCommentRepository();
 //        GmailCommentNotificationProxies commentProxies = new GmailCommentNotificationProxies();
 //        CommentServices commentServices = new CommentServices(commentProxies, postgresSQLCommentRepository);
 //
