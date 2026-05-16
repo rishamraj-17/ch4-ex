@@ -1,5 +1,6 @@
 package main;
 
+import models.Comment;
 import proxies.CommentProxies;
 import repositories.CommentRepo;
 import repositories.CommentRepository;
@@ -12,10 +13,11 @@ public class Main {
 
         CommentRepo commentRepo = new CommentRepo();
         CommentProxies commentProxies = new CommentProxies();
-        CommentServices commentServices = new CommentServices(text,author,commentProxies,commentRepo);
+        CommentServices commentServices = new CommentServices(commentProxies,commentRepo);
 
-
-
-        commentServices.publishComment();
+        Comment comment = new Comment();
+        comment.setCommentText("Demo Comment");
+        comment.setPublisher("Laurentia");
+        commentServices.publishComment(comment);
     }
 }

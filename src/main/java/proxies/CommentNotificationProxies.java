@@ -1,5 +1,7 @@
 package proxies;
 
+import models.Comment;
+
 public interface CommentNotificationProxies {
-    public void sendNotificationGmail();
+    public void sendNotificationGmail(Comment comment);
 }
