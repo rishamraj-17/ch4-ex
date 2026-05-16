@@ -1,21 +1,25 @@
 package services;
 
 import models.Comment;
-import proxies.CommentProxies;
-import repositories.CommentRepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import proxies.GmailCommentNotificationProxies;
+import repositories.PostgresSQLCommentRepository;
 
+@Component
 public class CommentServices {
 
-    private CommentProxies commentProxies;
-    private CommentRepo commentRepo;
+    private GmailCommentNotificationProxies commentProxies;
+    private PostgresSQLCommentRepository postgresSQLCommentRepository;
 
-    public CommentServices(CommentProxies commentProxies, CommentRepo commentRepo) {
+    @Autowired
+    public CommentServices(GmailCommentNotificationProxies commentProxies, PostgresSQLCommentRepository postgresSQLCommentRepository) {
         this.commentProxies=commentProxies;
-        this.commentRepo=commentRepo;
+        this.postgresSQLCommentRepository = postgresSQLCommentRepository;
     }
 
     public void publishComment(Comment comment){
-        commentRepo.storeCommentInPostgreSQL(comment);
+        postgresSQLCommentRepository.storeCommentInPostgreSQL(comment);
         commentProxies.sendNotificationGmail(comment);
     }
 }

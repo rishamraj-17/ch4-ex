@@ -1,23 +1,31 @@
 package main;
 
+import config.ProjectConfig;
 import models.Comment;
-import proxies.CommentProxies;
-import repositories.CommentRepo;
-import repositories.CommentRepository;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import proxies.GmailCommentNotificationProxies;
+import repositories.PostgresSQLCommentRepository;
 import services.CommentServices;
 
 public class Main {
     public static void main(String[] args){
-        String text = "Hello please fix this broken box";
-        String author = "Delgado";
+        AnnotationConfigApplicationContext context =
+                new AnnotationConfigApplicationContext(ProjectConfig.class);
 
-        CommentRepo commentRepo = new CommentRepo();
-        CommentProxies commentProxies = new CommentProxies();
-        CommentServices commentServices = new CommentServices(commentProxies,commentRepo);
+//        PostgresSQLCommentRepository postgresSQLCommentRepository = new PostgresSQLCommentRepository();
+//        GmailCommentNotificationProxies commentProxies = new GmailCommentNotificationProxies();
+//        CommentServices commentServices = new CommentServices(commentProxies, postgresSQLCommentRepository);
+//
+//        Comment comment = new Comment();
+//        comment.setCommentText("Demo Comment");
+//        comment.setPublisher("Laurentia");
+//        commentServices.publishComment(comment);
 
         Comment comment = new Comment();
-        comment.setCommentText("Demo Comment");
-        comment.setPublisher("Laurentia");
+        comment.setCommentText("Demo comment for test purpose");
+        comment.setPublisher("Risham");
+
+        CommentServices commentServices = context.getBean(CommentServices.class);
         commentServices.publishComment(comment);
     }
 }
